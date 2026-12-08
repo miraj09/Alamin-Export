@@ -32,11 +32,10 @@ export default function CompanyPage() {
       />
       <SplitHero
         eyebrow="Company · Est. 2002"
-        words={["Our", "Story"]}
+        words={["OUR", "STORY"]}
         image="/images/building-wide.jpg"
         imageAlt="Al-Amin Export Ltd factory building in Narayanganj, Bangladesh"
         overlay="soft"
-        titleFont="playfair"
       />
 
       <section className="border-b border-line bg-paper text-charcoal">
@@ -119,7 +118,7 @@ export default function CompanyPage() {
           </Reveal>
           <Reveal delay={120}>
             <div className="border-2 border-espresso bg-paper p-7">
-              <h3 className="font-mono text-[12px] font-bold tracking-[0.18em] text-forest uppercase">
+              <h3 className="font-mono text-[12px] font-bold tracking-[0.18em] text-gold uppercase">
                 Factory facts
               </h3>
               <dl className="mt-3">
@@ -217,7 +216,7 @@ export default function CompanyPage() {
               href={site.factoryMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 rounded-full border-2 border-espresso px-5 py-3 text-center text-sm font-extrabold transition-colors hover:text-ivory"
+              className="shrink-0 rounded-full border-2 border-espresso px-5 py-3 text-center text-sm font-extrabold transition-colors hover:text-espresso"
             >
               {site.openMapLabel} →
             </a>

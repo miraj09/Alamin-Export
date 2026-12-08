@@ -237,7 +237,7 @@ export default function ExpandCollections() {
                     onBlur={() => setActiveIdx(null)}
                     className="group relative flex flex-col items-center justify-center px-6 py-8 text-center text-ivory transition-colors duration-300 focus-visible:bg-espresso/30 md:px-10"
                   >
-                    <div className="w-full max-w-sm bg-espresso/90 px-5 py-6">
+                    <div className="w-full max-w-sm px-5 py-6">
                       <h3 className="font-display text-2xl font-medium tracking-[0.05em] text-ivory uppercase sm:text-3xl xl:text-[36px]">
                         {range.name}
                       </h3>
@@ -330,7 +330,7 @@ export default function ExpandCollections() {
         <Reveal delay={120}>
           <Link
             href="/products"
-            className="mt-8 inline-block rounded-full border-2 border-espresso px-6 py-3 text-sm font-extrabold transition-colors hover:text-ivory"
+            className="mt-8 inline-block rounded-full border-2 border-espresso px-6 py-3 text-sm font-extrabold transition-colors hover:text-espresso"
           >
             VIEW ALL PRODUCTS →
           </Link>

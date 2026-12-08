@@ -3,10 +3,10 @@
 @theme {
   --color-ivory: #fffdf2;
   --color-paper: #f7f5f0;
-  --color-espresso: #7b5e4c;
+  --color-espresso: #513020;
   --color-charcoal: #1a1d21;
   --color-sage: #8a9b7c;
-  --color-gold: #c5a253;
+  --color-gold: #c9a227;
   --color-forest: #1e3a2f;
   --color-cream: #f3ede2;
   --color-line: #e7dcc4;
@@ -17,8 +17,41 @@
   --font-mono: var(--font-plex-mono), "Courier New", monospace;
 }
 
-.hero-title-playfair {
-  font-family: var(--font-playfair-display), "Georgia", serif;
+@property --button-clear-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.hero-title-didot {
+  font-family: var(--font-cormorant-garamond), "Georgia", serif;
+}
+
+.liquid-glass-text {
+  color: var(--color-gold);
+  background-image: linear-gradient(
+    110deg,
+    var(--color-gold) 0%,
+    var(--color-ivory) 20%,
+    color-mix(in srgb, var(--color-gold) 62%, var(--color-ivory)) 36%,
+    var(--color-ivory) 50%,
+    var(--color-gold) 66%,
+    var(--color-ivory) 82%,
+    var(--color-gold) 100%
+  );
+  background-position: 0 50%;
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: liquid-glass-shimmer 7s ease-in-out infinite alternate;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--color-ivory) 12%, transparent);
+}
+
+@keyframes liquid-glass-shimmer {
+  to {
+    background-position: 100% 50%;
+  }
 }
 
 .split-hero-warm {
@@ -50,47 +83,197 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.hero-cursor-active,
+.hero-cursor-active * {
+  cursor: none !important;
+}
+
+.hero-cursor {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease-out;
+}
+
+.hero-cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.hero-cursor-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.hero-cursor-circle,
+.hero-cursor-dot {
+  display: block;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.hero-cursor-circle {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--color-gold);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-cursor[data-hover="true"] .hero-cursor-circle {
+  transform: translate(-50%, -50%) scale(3.2);
+}
+
+.hero-cursor[data-pressed="true"] .hero-cursor-circle {
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+.hero-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+}
+
+.hero-title-gold-mask {
+  color: var(--color-gold);
+  mask-image: radial-gradient(
+    circle var(--cursor-mask-radius, 18px) at
+      var(--cursor-mask-x, -1000px) var(--cursor-mask-y, -1000px),
+    #000 0 99%,
+    transparent 100%
+  );
+  mask-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    circle var(--cursor-mask-radius, 18px) at
+      var(--cursor-mask-x, -1000px) var(--cursor-mask-y, -1000px),
+    #000 0 99%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+}
+
+.hero-title-gold-mask .liquid-glass-text {
+  color: var(--color-gold);
+  background: none;
+  -webkit-text-fill-color: var(--color-gold);
+  text-shadow: none;
+  animation: none;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hero-cursor {
+    display: none;
+  }
+
+  .hero-cursor-active,
+  .hero-cursor-active * {
+    cursor: auto !important;
+  }
+}
+
 ::selection {
   background: var(--color-gold);
   color: var(--color-forest);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ivory);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 6px var(--color-forest);
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
 button:not(:disabled),
-a[class*="rounded-full"] {
-  background-image: linear-gradient(
-    var(--button-hover-fill, var(--color-gold)),
-    var(--button-hover-fill, var(--color-gold))
-  );
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 0 100%;
+a[class~="rounded-full"] {
+  position: relative;
+  isolation: isolate;
+  outline: 1px solid transparent;
+  outline-offset: 2px;
   transition:
-    background-size 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    outline-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
     color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+    background-color 180ms ease;
 }
 
-button.bg-gold:not(:disabled),
-a.bg-gold[class*="rounded-full"] {
-  --button-hover-fill: var(--color-forest);
+button:not(:disabled)::before,
+a[class~="rounded-full"]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-gold);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 button:not(:disabled):hover,
-a[class*="rounded-full"]:hover {
-  background-size: 100% 100%;
-  color: var(--color-forest);
+a[class~="rounded-full"]:hover {
+  border-color: var(--color-gold);
+  outline-color: var(--color-gold);
+  color: var(--color-espresso);
 }
 
-button.bg-gold:not(:disabled):hover,
-a.bg-gold[class*="rounded-full"]:hover {
-  color: var(--color-ivory);
+button:not(:disabled):hover::before,
+a[class~="rounded-full"]:hover::before {
+  transform: scaleX(1);
+}
+
+.button-hover-clear[class~="bg-gold"] {
+  --button-base-fill: var(--color-gold);
+}
+
+.button-hover-clear[class~="bg-gold/90"] {
+  --button-base-fill: color-mix(in srgb, var(--color-gold) 90%, transparent);
+}
+
+.button-hover-clear[class~="bg-espresso"] {
+  --button-base-fill: var(--color-espresso);
+}
+
+.button-hover-clear[class~="bg-ivory"] {
+  --button-base-fill: var(--color-ivory);
+}
+
+button.button-hover-clear::before,
+a.button-hover-clear::before {
+  background-color: var(--button-base-fill, transparent);
+  mask-image: radial-gradient(
+    circle at center,
+    transparent 0 var(--button-clear-radius),
+    #000 calc(var(--button-clear-radius) + 1px)
+  );
+  mask-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    circle at center,
+    transparent 0 var(--button-clear-radius),
+    #000 calc(var(--button-clear-radius) + 1px)
+  );
+  -webkit-mask-repeat: no-repeat;
+  transform: none;
+  transition: --button-clear-radius 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button.button-hover-clear:hover,
+a.button-hover-clear:hover {
+  background-color: transparent;
+  background-image: none;
+  color: var(--color-gold);
+}
+
+button.button-hover-clear:hover::before,
+a.button-hover-clear:hover::before {
+  --button-clear-radius: 100vmax;
+  transform: none;
+}
+
+button:not(:disabled):focus-visible,
+a[class~="rounded-full"]:focus-visible {
+  outline-color: var(--color-gold);
 }
 
 /* Knit texture overlays (CSS-generated stitch patterns) */
@@ -246,7 +429,8 @@ a.bg-gold[class*="rounded-full"]:hover {
   .reveal,
   .rise-in,
   .hero-settle,
-  .yarn-bar {
+  .yarn-bar,
+  .liquid-glass-text {
     animation: none;
     transition: none;
     opacity: 1;
@@ -254,27 +438,13 @@ a.bg-gold[class*="rounded-full"]:hover {
     clip-path: inset(0);
   }
 
+  .liquid-glass-text {
+    background-position: 50% 50%;
+  }
+
   .reveal--clip > * {
     clip-path: inset(-16px);
     transition: none;
-  }
-
-  button:not(:disabled),
-  a[class*="rounded-full"] {
-    transition: none;
-    background-image: none;
-  }
-
-  button:not(:disabled):hover,
-  a[class*="rounded-full"]:hover {
-    background-color: var(--color-gold);
-    color: var(--color-forest);
-  }
-
-  button.bg-gold:not(:disabled):hover,
-  a.bg-gold[class*="rounded-full"]:hover {
-    background-color: var(--color-forest);
-    color: var(--color-ivory);
   }
 
   *,

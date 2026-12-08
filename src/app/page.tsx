@@ -2,81 +2,54 @@ import Image from "next/image";
 import Link from "next/link";
 import ExpandCollections from "@/components/ExpandCollections";
 import GaugeExplorer from "@/components/GaugeExplorer";
+import HeroCursor from "@/components/HeroCursor";
+import HeroVideo from "@/components/HeroVideo";
 import Reveal from "@/components/Reveal";
-import { certifications, divisions, heroStats, site, specStrip, yarns } from "@/data/content";
+import { certifications, divisions, site, specStrip, yarns } from "@/data/content";
 
 export default function HomePage() {
   return (
     <>
       {/* Cinematic hero */}
-      <section data-site-hero className="relative overflow-hidden bg-espresso text-ivory">
-        <Image
-          src={site.heroImage}
-          alt={site.heroImageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="hero-settle object-cover opacity-75"
-        />
-        <div
+      <HeroCursor>
+        <HeroVideo poster={site.heroImage} />
+        {/* <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/60 to-espresso/20"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-espresso/30"
-        />
-        <div className="relative mx-auto max-w-[1280px] px-5 pt-24 pb-16 sm:pt-32 lg:px-14">
+        /> */}
+        <div className="relative mx-auto flex min-h-[962px] w-full max-w-[1280px] flex-col items-end justify-start px-5 pt-40 pb-24 text-right sm:min-h-[741px] lg:px-14">
           <p
             className="rise-in text-[12px] font-bold tracking-[0.34em] text-ivory uppercase"
             style={{ "--rise-delay": "100ms" } as React.CSSProperties}
           >
             Sweater Manufacturer · Est. 2002
           </p>
-          <h1
-            className="rise-in mt-5 font-display text-5xl leading-[1.04] font-medium sm:text-7xl"
-            style={{ "--rise-delay": "250ms" } as React.CSSProperties}
-          >
-            Sweaters that
-            <br />
-            inspire.
-          </h1>
-          <p
-            className="rise-in mt-6 max-w-xl text-lg leading-relaxed text-ivory"
-            style={{ "--rise-delay": "400ms" } as React.CSSProperties}
-          >
-            100% export-oriented knitwear from Bangladesh — designed, knitted
-            and finished for the world&apos;s fashion brands.
-          </p>
-          <div
-            className="rise-in mt-8 flex flex-wrap gap-3"
-            style={{ "--rise-delay": "550ms" } as React.CSSProperties}
-          >
-            <Link
-              href="/products"
-              className="rounded-full bg-ivory px-7 py-3.5 text-sm font-extrabold text-espresso transition-colors hover:text-forest"
+          <div className="relative mt-5">
+            <h1
+              data-cursor-headline
+              className="hero-title-didot rise-in text-5xl leading-[1.04] font-bold uppercase sm:text-7xl"
+              style={{ "--rise-delay": "250ms" } as React.CSSProperties}
             >
-              EXPLORE THE COLLECTION
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-full border-2 border-ivory/70 px-7 py-3.5 text-sm font-extrabold text-ivory transition-colors hover:text-espresso"
+              Sweaters that
+              <br />
+              <span className="liquid-glass-text text-medium text-7xl sm:text-8xl">inspire.</span>
+            </h1>
+            <div
+              data-cursor-highlight
+              aria-hidden="true"
+              className="hero-title-didot hero-title-gold-mask pointer-events-none absolute inset-0 select-none text-5xl leading-[1.04] font-bold uppercase sm:text-7xl"
             >
-              {site.contactCta}
-            </Link>
+              Sweaters that
+              <br />
+              <span className="liquid-glass-text text-medium text-7xl sm:text-8xl">inspire.</span>
+            </div>
           </div>
-          <dl className="mt-16 grid max-w-3xl grid-cols-1 gap-6 border-t border-ivory/30 pt-6 sm:grid-cols-3">
-            {heroStats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="order-2 mt-1 text-[11px] tracking-[0.18em] text-ivory uppercase">
-                  {stat.label}
-                </dt>
-                <dd className="font-display text-2xl font-medium">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-      </section>
+      </HeroCursor>
 
       {/* Spec sheet */}
       <section aria-labelledby="engineered-heading" className="bg-paper text-charcoal">
@@ -89,7 +62,7 @@ export default function HomePage() {
               >
                 The Sweater,
                 <br />
-                <span className="text-forest">Engineered.</span>
+                <span className="text-gold">Engineered.</span>
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-charcoal/75">
                 Every style moves through five numbered divisions — with a
@@ -219,7 +192,7 @@ export default function HomePage() {
             <Reveal delay={certifications.length * 90}>
               <Link
                 href="/compliance"
-                className="inline-flex items-center rounded-full bg-espresso px-6 py-3.5 text-sm font-extrabold text-ivory transition-colors"
+                className="button-hover-clear inline-flex items-center rounded-full bg-espresso px-6 py-3.5 text-sm font-extrabold text-ivory"
               >
                 SEE COMPLIANCE →
               </Link>

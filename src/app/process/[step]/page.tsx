@@ -86,7 +86,7 @@ export default async function ProcessStepPage({
             <SpecTable specs={step.specs} dark title="Spec card" />
             <Link
               href="/contact"
-              className="mt-5 block rounded-full bg-gold px-6 py-3.5 text-center text-sm font-extrabold text-forest transition-colors"
+              className="button-hover-clear mt-5 block rounded-full bg-gold px-6 py-3.5 text-center text-sm font-extrabold text-espresso"
             >
               {site.contactCta}
             </Link>
@@ -124,7 +124,7 @@ export default async function ProcessStepPage({
 
         <Reveal delay={100}>
           <div className="mt-16 border-t-2 border-espresso pt-8">
-            <h3 className="font-mono text-[12px] font-bold tracking-[0.18em] text-forest uppercase">
+            <h3 className="font-mono text-[12px] font-bold tracking-[0.18em] text-gold uppercase">
               Other divisions
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -132,7 +132,7 @@ export default async function ProcessStepPage({
                 <Link
                   key={other.slug}
                   href={`/process/${other.slug}`}
-                  className="rounded-full border-2 border-espresso bg-white px-4 py-2 text-sm font-bold transition-colors hover:border-forest hover:text-forest"
+                  className="rounded-full border-2 border-espresso bg-white px-4 py-2 text-sm font-bold transition-colors"
                 >
                   {other.no}. {other.name} →
                 </Link>

@@ -20,8 +20,8 @@ export default function RangeTabs({ active }: { active?: string }) {
           aria-current={!active ? "page" : undefined}
           className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors ${
             !active
-              ? "border-forest bg-forest text-ivory"
-              : "border-espresso bg-white hover:border-forest hover:text-forest"
+              ? "button-hover-clear border-gold bg-gold text-espresso"
+              : "border-espresso bg-white"
           }`}
         >
           All Ranges
@@ -33,8 +33,8 @@ export default function RangeTabs({ active }: { active?: string }) {
             aria-current={active === range.slug ? "page" : undefined}
             className={`shrink-0 rounded-full border-2 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors ${
               active === range.slug
-                ? "border-forest bg-forest text-ivory"
-                : "border-espresso bg-white hover:border-forest hover:text-forest"
+                ? "button-hover-clear border-gold bg-gold text-espresso"
+                : "border-espresso bg-white"
             }`}
           >
             {range.name}

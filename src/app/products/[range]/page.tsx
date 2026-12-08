@@ -90,7 +90,7 @@ export default async function RangePage({
 
         <Reveal delay={100}>
           <div className="mt-14 border-t-2 border-espresso pt-8">
-            <h3 className="font-mono text-[12px] font-bold tracking-[0.18em] text-forest uppercase">
+            <h3 className="font-mono text-[12px] font-bold tracking-[0.18em] text-gold uppercase">
               Explore other ranges
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -98,7 +98,7 @@ export default async function RangePage({
                 <Link
                   key={other.slug}
                   href={`/products/${other.slug}`}
-                  className="rounded-full border-2 border-espresso bg-white px-4 py-2 text-sm font-bold transition-colors hover:border-forest hover:text-forest"
+                  className="rounded-full border-2 border-espresso bg-white px-4 py-2 text-sm font-bold transition-colors"
                 >
                   {other.name} →
                 </Link>

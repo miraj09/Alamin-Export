@@ -9,7 +9,6 @@ type SplitHeroProps = {
   imageFit?: "cover" | "contain";
   dark?: boolean;
   overlay?: "standard" | "soft";
-  titleFont?: "display" | "playfair";
   children?: ReactNode;
 };
 
@@ -25,7 +24,6 @@ export default function SplitHero({
   imageFit = "cover",
   dark = false,
   overlay = "standard",
-  titleFont = "display",
   children,
 }: SplitHeroProps) {
   const heroHeight =
@@ -41,14 +39,11 @@ export default function SplitHero({
   const overlayClassName =
     overlay === "soft"
       ? dark
-        ? "bg-gradient-to-t from-forest/85 via-forest/40 to-forest/20"
-        : "bg-gradient-to-t from-espresso/85 via-espresso/40 to-espresso/20"
+        ? "bg-gradient-to-t from-forest/85 via-forest/40 to-transparent"
+        : "bg-gradient-to-t from-espresso/85 via-espresso/40 to-transparent"
       : dark
         ? "bg-gradient-to-t from-forest/90 via-forest/85 to-forest/85"
         : "bg-gradient-to-t from-espresso/90 via-espresso/85 to-espresso/85";
-  const titleFontClassName =
-    titleFont === "playfair" ? "hero-title-playfair" : "font-display";
-
   return (
     <section
       data-site-hero
@@ -77,7 +72,7 @@ export default function SplitHero({
           {eyebrow}
         </p>
         <h1
-          className={`mt-auto flex w-full items-end justify-between gap-6 pt-16 ${titleFontClassName} text-4xl leading-none font-medium sm:text-6xl`}
+          className="hero-title-didot mt-auto flex w-full items-end justify-between gap-6 pt-16 font-light text-4xl leading-none uppercase sm:text-6xl"
         >
           <span>{words[0]}</span>{" "}
           <span>{words[1]}</span>

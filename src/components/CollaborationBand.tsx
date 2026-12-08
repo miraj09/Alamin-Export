@@ -19,7 +19,7 @@ export default function CollaborationBand() {
         </div>
         <Link
           href="/contact"
-          className="shrink-0 rounded-full bg-ivory px-7 py-3.5 text-sm font-extrabold text-espresso transition-colors hover:text-forest sm:ml-auto"
+          className="button-hover-clear shrink-0 rounded-full bg-ivory px-7 py-3.5 text-sm font-extrabold text-espresso sm:ml-auto"
         >
           {site.contactCta}
         </Link>

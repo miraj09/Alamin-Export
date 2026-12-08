@@ -1,0 +1,25 @@
+<!-- Drop-in hero background video: muted, seamless loop, landscape.
+     Put hero-landscape-loop.mp4 / .webm and hero-poster.jpg next to this file,
+     or adjust the paths. Swap in hero-landscape-loop-dark.* if your headline
+     text needs more contrast. Reduced-motion visitors see the poster only. -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+         poster="hero-poster.jpg" aria-hidden="true">
+    <source src="hero-landscape-loop.webm" type="video/webm">
+    <source src="hero-landscape-loop.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h1>Your heading here</h1>
+    <p>Your subheading here</p>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 100svh; overflow: hidden; display: grid; place-items: center; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-content { position: relative; z-index: 1; text-align: center; color: #fff; padding: 2rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video { display: none; }
+    .hero { background: url("hero-poster.jpg") center / cover no-repeat; }
+  }
+</style>

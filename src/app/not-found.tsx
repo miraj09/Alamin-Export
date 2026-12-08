@@ -16,13 +16,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="rounded-full bg-espresso px-7 py-3.5 text-sm font-extrabold text-ivory transition-colors"
+          className="button-hover-clear rounded-full bg-espresso px-7 py-3.5 text-sm font-extrabold text-ivory"
         >
           BACK HOME
         </Link>
         <Link
           href="/products"
-          className="rounded-full border-2 border-espresso px-7 py-3.5 text-sm font-extrabold transition-colors hover:text-ivory"
+          className="rounded-full border-2 border-espresso px-7 py-3.5 text-sm font-extrabold transition-colors hover:text-espresso"
         >
           VIEW PRODUCTS
         </Link>

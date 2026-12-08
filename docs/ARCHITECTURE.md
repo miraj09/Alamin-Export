@@ -6,7 +6,7 @@
 - **Tailwind CSS v4** — CSS-first; theme tokens in `src/app/globals.css`
 - Static generation for every page (`generateStaticParams` for dynamic
   segments). No server runtime dependencies, no database, no CMS.
-- Fonts: Fraunces / Playfair Display / Archivo / IBM Plex Mono via `next/font/google`
+- Fonts: Fraunces / Cormorant Garamond / Archivo / IBM Plex Mono via `next/font/google`
   (self-hosted at build time).
 
 ## Data flow
@@ -52,11 +52,13 @@ comes from `site.address`.
 
 | Component | Type | Responsibility |
 | --- | --- | --- |
-| `Header` | Client | Sticky, full-width nav; scroll-linked blur and color blend over the hero, then solid styling once it clears the bar |
+| `Header` | Client | Sticky, full-width nav; starts as tinted glass over the hero, with blur and color increasing with scroll before switching to paper after the hero |
+| `HeroCursor` | Client | Hero-scoped outlined gold cursor with a gold headline highlight; disabled for coarse pointers and reduced-motion preferences |
+| `HeroVideo` | Client | Muted, looping homepage hero video with poster fallback; skipped on slow or data-saving connections and paused for reduced-motion preferences |
 | `Footer` | Server | Real links only, contact summary, collaboration band slot |
 | `Loader` | Client | Branded intro (first load/session, reduced-motion safe) |
 | `Reveal` | Client | IntersectionObserver fade/rise wrapper |
-| `SplitHero` | Server | Davaris-style split-corner page hero with cover/full-frame image, overlay, and title-font variants |
+| `SplitHero` | Server | Davaris-style split-corner page hero with cover/full-frame image, overlay, and consistent Cormorant Garamond title styling |
 | `ExpandCollections` | Client | Scroll-expanding image with a two-viewport full-size hold → range grid (homepage) |
 | `RangeCard` | Server | Range card with a zooming photo on hover |
 | `StyleCard` | Server | Product style card (zooming photo, name, yarn, gauge, Contact Us link) |

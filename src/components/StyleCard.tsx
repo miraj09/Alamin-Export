@@ -12,7 +12,7 @@ export default function StyleCard({
   rangeName: string;
 }) {
   return (
-    <article className="group overflow-hidden rounded-md bg-white shadow-[0_4px_14px_rgba(123,94,76,0.12)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(123,94,76,0.2)]">
+    <article className="group overflow-hidden rounded-md bg-white shadow-[0_4px_14px_rgba(81,48,32,0.12)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(81,48,32,0.2)]">
       <div
         className="relative aspect-[4/5] overflow-hidden bg-paper"
         style={{ aspectRatio: "4 / 5" }}
@@ -34,7 +34,7 @@ export default function StyleCard({
         </span>
         <Link
           href={`/contact?range=${rangeSlug}&style=${encodeURIComponent(style.name)}`}
-          className="shrink-0 rounded-full border-[1.5px] border-forest px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-forest transition-colors hover:text-ivory"
+          className="shrink-0 rounded-full border-[1.5px] border-espresso px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-espresso transition-colors"
           aria-label={`Contact us about ${style.name} (${rangeName})`}
         >
           {site.contactCta}

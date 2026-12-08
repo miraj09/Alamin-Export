@@ -38,7 +38,7 @@ export default function LookbookPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {lookbook.map((item, i) => (
             <Reveal key={item.caption} delay={(i % 3) * 80}>
-              <figure className="group overflow-hidden rounded-md bg-white shadow-[0_4px_14px_rgba(123,94,76,0.12)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(123,94,76,0.2)]">
+              <figure className="group overflow-hidden rounded-md bg-white shadow-[0_4px_14px_rgba(81,48,32,0.12)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(81,48,32,0.2)]">
                 <div
                   className="relative aspect-[4/5] overflow-hidden bg-paper"
                   style={{ aspectRatio: "4 / 5" }}

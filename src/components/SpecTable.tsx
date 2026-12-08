@@ -17,7 +17,7 @@ export default function SpecTable({
     >
       <h3
         className={`font-mono text-[12px] font-bold tracking-[0.18em] uppercase ${
-          dark ? "text-ivory" : "text-forest"
+          dark ? "text-ivory" : "text-gold"
         }`}
       >
         {title}

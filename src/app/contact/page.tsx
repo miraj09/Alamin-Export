@@ -51,7 +51,7 @@ export default function ContactPage() {
           <Reveal delay={120}>
             <div className="space-y-4">
               <div className="border-2 border-espresso bg-white p-6">
-                <h2 className="font-mono text-[12px] font-bold tracking-[0.18em] text-forest uppercase">
+                <h2 className="font-mono text-[12px] font-bold tracking-[0.18em] text-gold uppercase">
                   Email — new orders &amp; exports
                 </h2>
                 <a
@@ -67,7 +67,7 @@ export default function ContactPage() {
               </div>
 
               <div className="border-2 border-espresso bg-white p-6">
-                <h2 className="font-mono text-[12px] font-bold tracking-[0.18em] text-forest uppercase">
+                <h2 className="font-mono text-[12px] font-bold tracking-[0.18em] text-gold uppercase">
                   Factory
                 </h2>
                 <address className="mt-3 text-[15px] leading-relaxed text-espresso not-italic">
@@ -82,7 +82,7 @@ export default function ContactPage() {
               </div>
 
               <div className="border-2 border-dashed border-espresso/40 bg-paper p-6">
-                <h2 className="font-mono text-[12px] font-bold tracking-[0.18em] text-forest uppercase">
+                <h2 className="font-mono text-[12px] font-bold tracking-[0.18em] text-gold uppercase">
                   WhatsApp
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-espresso">

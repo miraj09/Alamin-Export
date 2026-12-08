@@ -57,13 +57,18 @@ export default function Header() {
     (p) => pathname.startsWith(p),
   ) || pathname === "/";
   const scrolled = scrollProgress >= 1;
-  const transparent = overHero && !scrolled && !open;
-  const heroTextLight = overHero && !open && !scrolled;
+  const glassy = overHero && !scrolled && !open;
+  const finalColorProgress = Math.min(
+    1,
+    Math.max(0, (scrollProgress - 0.8) / 0.2),
+  );
+  const heroTextLight = overHero && !open && finalColorProgress < 0.5;
+  const glassTint = `color-mix(in srgb, var(--color-espresso) ${28 + scrollProgress * 42}%, transparent)`;
   const heroScrollStyle =
     overHero && !scrolled && !open
       ? {
-          backgroundColor: "color-mix(in srgb, var(--color-espresso) 95%, transparent)",
-          backdropFilter: `blur(${scrollProgress * 12}px)`,
+          backgroundColor: `color-mix(in srgb, ${glassTint} ${100 - finalColorProgress * 100}%, color-mix(in srgb, var(--color-paper) 95%, transparent) ${finalColorProgress * 100}%)`,
+          backdropFilter: `blur(${8 + scrollProgress * 12}px)`,
           borderBottomColor: `color-mix(in srgb, transparent, var(--color-line) ${scrollProgress * 100}%)`,
         }
       : undefined;
@@ -74,16 +79,10 @@ export default function Header() {
         overHero ? "-mb-16" : ""
       } px-0 pt-0`}
     >
-      {transparent && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-espresso/90 via-espresso/75 to-espresso/60"
-        />
-      )}
       <div
         style={heroScrollStyle}
         className={`pointer-events-auto mx-auto flex items-center gap-6 transition-none ${
-          transparent
+          glassy
             ? "h-16 max-w-full rounded-none border-b border-transparent bg-transparent px-5 lg:px-14"
             : scrolled
               ? "h-16 max-w-full rounded-none border-b border-line bg-paper/95 px-5 backdrop-blur-md lg:px-14"
@@ -156,7 +155,7 @@ export default function Header() {
           <div className="ml-auto flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden rounded-full bg-gold px-5 py-2.5 text-[13px] font-extrabold tracking-wide text-forest transition-all duration-300 sm:inline-block"
+              className="button-hover-clear hidden rounded-full bg-gold px-5 py-2.5 text-[13px] font-extrabold tracking-wide text-espresso sm:inline-block"
             >
               {site.contactCta}
             </Link>
@@ -205,7 +204,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="block rounded-full bg-gold px-5 py-3 text-center text-sm font-extrabold text-forest"
+                className="button-hover-clear block rounded-full bg-gold/90 px-5 py-3 text-center text-sm font-extrabold text-espresso"
               >
                 {site.contactCta}
               </Link>

@@ -7,7 +7,7 @@ const BARS = [
   { color: "#F3EDE2", delay: "0.05s" },
   { color: "#C5A253", delay: "0.12s" },
   { color: "#1E3A2F", delay: "0.19s" },
-  { color: "#7B5E4C", delay: "0.26s" },
+  { color: "#513020", delay: "0.26s" },
   { color: "#C5A253", delay: "0.33s" },
 ];
 

@@ -137,7 +137,7 @@ export default function DossierForm() {
         </p>
         <a
           href={mailtoHref}
-          className="mt-6 inline-block rounded-full bg-forest px-7 py-3.5 text-sm font-extrabold text-ivory transition-colors"
+          className="button-hover-clear mt-6 inline-block rounded-full bg-gold px-7 py-3.5 text-sm font-extrabold text-espresso"
         >
           SEND TO {site.email.toUpperCase()} →
         </a>
@@ -379,14 +379,14 @@ export default function DossierForm() {
           <button
             type="button"
             onClick={next}
-            className="rounded-full bg-espresso px-7 py-3 text-sm font-extrabold text-ivory transition-colors"
+            className="button-hover-clear rounded-full bg-espresso px-7 py-3 text-sm font-extrabold text-ivory"
           >
             CONTINUE →
           </button>
         ) : (
           <button
             type="submit"
-            className="rounded-full bg-forest px-7 py-3 text-sm font-extrabold text-ivory transition-colors"
+            className="button-hover-clear rounded-full bg-gold px-7 py-3 text-sm font-extrabold text-espresso"
           >
             {site.contactCta}
           </button>

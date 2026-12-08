@@ -18,8 +18,8 @@ export default function Timeline() {
             onClick={() => setActive(i)}
             className={`rounded-full border-2 px-5 py-2 font-display text-base transition-colors ${
               i === active
-                ? "border-forest bg-forest font-bold text-ivory"
-                : "border-line bg-ivory text-espresso hover:border-forest hover:text-forest"
+                ? "button-hover-clear border-gold bg-gold font-bold text-espresso"
+                : "border-line bg-ivory text-espresso"
             }`}
           >
             {entry.label}

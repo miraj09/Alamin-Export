@@ -22,8 +22,8 @@ export default function GaugeExplorer() {
             onClick={() => setActive(i)}
             className={`h-14 w-24 rounded-lg border-2 font-mono text-lg font-bold transition-colors ${
               i === active
-                ? "border-forest bg-forest text-ivory"
-                : "border-espresso bg-paper text-espresso hover:border-forest hover:text-forest"
+                ? "button-hover-clear border-gold bg-gold text-espresso"
+                : "border-espresso bg-paper text-espresso"
             }`}
           >
             {g.label}

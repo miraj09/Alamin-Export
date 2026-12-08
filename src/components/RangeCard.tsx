@@ -6,7 +6,7 @@ export default function RangeCard({ range }: { range: Range }) {
   return (
     <Link
       href={`/products/${range.slug}`}
-      className="group relative block overflow-hidden bg-white shadow-[0_4px_14px_rgba(123,94,76,0.12)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(123,94,76,0.2)]"
+      className="group relative block overflow-hidden bg-white shadow-[0_4px_14px_rgba(81,48,32,0.12)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(81,48,32,0.2)]"
       aria-label={`${range.name} — ${range.short}. View range`}
     >
       <div className="relative h-48 overflow-hidden sm:h-56">

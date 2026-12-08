@@ -82,7 +82,7 @@ export default function Footer() {
           </p>
           <Link
             href="/contact"
-            className="mt-5 inline-block rounded-full bg-gold px-5 py-2.5 text-[13px] font-extrabold text-forest transition-colors"
+            className="button-hover-clear mt-5 inline-block rounded-full bg-gold px-5 py-2.5 text-[13px] font-extrabold text-espresso"
           >
             {site.contactCta}
           </Link>

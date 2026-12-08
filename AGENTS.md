@@ -99,7 +99,8 @@ public/
      releases into the range grid.
 - Respect `prefers-reduced-motion` everywhere (CSS media query + JS checks).
 - **No video-heavy pages** (client decision). Photography + CSS/JS motion
-  only, unless the factory supplies a clip later.
+  only, except for the supplied looping homepage hero clip. Pause it for
+  `prefers-reduced-motion`; do not add video to other pages without approval.
 - Interactive elements need visible focus states and proper ARIA. Semantic
   landmarks (`header`, `main`, `footer`, `nav`) on every page; one `h1` per
   page.

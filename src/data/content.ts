@@ -37,8 +37,8 @@ export const site = {
   },
   /** No phone/WhatsApp number was published on the legacy site. Add here when supplied. */
   whatsapp: null as string | null,
-  heroImage: "/images/hero-knit.jpg",
-  heroImageAlt: "Folded knitted sweaters in blue, red and cream",
+  heroImage: "/images/knit-wing-hero-pack/hero-poster.jpg",
+  heroImageAlt: "Close-up of cream knitwear against a dark background",
 };
 
 export const nav = [
