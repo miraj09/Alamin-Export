@@ -1,0 +1,12 @@
+/* TEAM */
+Al-Amin Export Ltd — sweater manufacturer, Narayanganj, Bangladesh
+Contact: info@alaminexport.com
+Site: https://alaminexport.com
+
+/* THANKS */
+Design references audited 2026-12-07: Davaris Textiles, Portugal Textile,
+Italian Artisan, Knit-Lab Peru, Antik Tekstil, Johnstons of Elgin.
+
+/* SITE */
+Standards: HTML5, CSS3, ES2022, WCAG 2.2 AA targets
+Software: Next.js, React, TypeScript, Tailwind CSS
